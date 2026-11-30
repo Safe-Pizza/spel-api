@@ -1,13 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete, Put, HttpCode } from '@nestjs/common';
 import { GamesService } from './games.service.js';
-import { gameSchema, objectId } from './games.schemas.js';
-import type { GameDto } from './games.schemas.js'
+import { gameSchema, objectId, type GameDto } from './games.schemas.js';
 
 const gameId = { schema: objectId };
 
 @Controller('games')
 export class GamesController {
-  constructor(private readonly gamesService: GamesService) {}
+  constructor(private readonly gamesService: GamesService) { }
 
   @Get()
   findAll() {
@@ -24,4 +23,9 @@ export class GamesController {
     return this.gamesService.create(dto);
   }
 
+  @Delete(':id')
+  @HttpCode(204)
+  remove(@Param('id', gameId) id: string) {
+    return this.gamesService.remove(id);
+  }
 }
