@@ -1,9 +1,17 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-export type GameDocument = HydratedDocument<Game>;
+@Schema({
+  versionKey: false, // ingen __v
+  toJSON: {
+    virtuals: true, // lägger till `id` (ObjectId som sträng)
+    transform: (_doc, ret: Record<string, unknown>) => {
+      delete ret._id;
+      return ret;
+    },
+  },
+})
 
-@Schema({ versionKey: false })
 export class Game {
   @Prop({ required: true })
   namn: string;
@@ -24,4 +32,5 @@ export class Game {
   multiplayer: boolean;
 }
 
+export type GameDocument = HydratedDocument<Game>;
 export const GameSchema = SchemaFactory.createForClass(Game);
