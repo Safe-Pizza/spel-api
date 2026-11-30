@@ -23,19 +23,20 @@ export class GamesService {
     return this.gameModel.create(dto);
   }
 
-  //uppdatera spel med id, ersätter hela spelet
+  //uppdatera spel med id, ersätter hela spelet, betyg valfritt hantering: om tom tas bort
   async update(id: string, dto: GameDto): Promise<GameDocument> {
+    const { betyg, ...resten } = dto;
+    const update = betyg === undefined ? { $set: resten, $unset: { betyg: '' } } : { $set: dto };
 
-    const game = await this.gameModel.findOneAndUpdate(
-      { _id: id },
-      { $set: dto },
-      { returnDocument: 'after', runValidators: true },
-    );
+    const game = await this.gameModel.findOneAndUpdate({ _id: id }, update, {
+      returnDocument: 'after',
+      runValidators: true,
+    });
     return game ?? notFound(id);
   }
 
   //uppdatera spel med id, ändrar valfritt antal fält, minst ett fält
-  async updatePatch(id: string, dto: GameDto | PatchGameDto): Promise<GameDocument> {
+  async updatePatch(id: string, dto: PatchGameDto): Promise<GameDocument> {
     const game = await this.gameModel.findOneAndUpdate(
       { _id: id },
       { $set: dto },
