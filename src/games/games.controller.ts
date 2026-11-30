@@ -1,6 +1,6 @@
-import { Controller, Get, Post, Body, Param, Delete, Put, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete, Put, HttpCode, Patch } from '@nestjs/common';
 import { GamesService } from './games.service.js';
-import { gameSchema, objectId, type GameDto } from './games.schemas.js';
+import { gameSchema, objectId, type PatchGameDto, patchGameSchema, type GameDto } from './games.schemas.js';
 
 const gameId = { schema: objectId };
 
@@ -26,6 +26,11 @@ export class GamesController {
   @Put(':id')
   update(@Param('id', gameId) id: string, @Body({ schema: gameSchema }) dto: GameDto) {
     return this.gamesService.update(id, dto);
+  }
+
+  @Patch(':id')
+  updatePatch(@Param('id', gameId) id: string, @Body({ schema: patchGameSchema }) dto: PatchGameDto) {
+    return this.gamesService.updatePatch(id, dto);
   }
 
   @Delete(':id')

@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Game, GameDocument } from './schemas/game.schema.js';
 import { Model } from 'mongoose';
-import { GameDto } from './games.schemas.js';
+import { GameDto, PatchGameDto } from './games.schemas.js';
 
 @Injectable()
 export class GamesService {
@@ -29,6 +29,15 @@ export class GamesService {
     );
     return game ?? notFound(id);
   }
+
+  async updatePatch(id: string, dto: GameDto | PatchGameDto): Promise<GameDocument> {
+  const game = await this.gameModel.findOneAndUpdate(
+    { _id: id },
+    { $set: dto },
+    { returnDocument: 'after', runValidators: true },
+  );
+  return game ?? notFound(id);
+}
 
   async remove(id: string): Promise<void> {
     const { deletedCount } = await this.gameModel.deleteOne({ _id: id });

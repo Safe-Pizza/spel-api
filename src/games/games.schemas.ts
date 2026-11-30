@@ -26,4 +26,9 @@ export const gameSchema = z.object({
   multiplayer: z.boolean({ error: 'är obligatoriskt och måste vara true eller false' }),
 });
 
+export const patchGameSchema = gameSchema
+  .partial()
+  .refine((dto) => Object.keys(dto).length > 0, 'Inget att uppdatera: skicka minst ett fält');
+
 export type GameDto = z.infer<typeof gameSchema>;
+export type PatchGameDto = z.infer<typeof patchGameSchema>;
