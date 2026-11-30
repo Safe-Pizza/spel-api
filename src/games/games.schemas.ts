@@ -14,7 +14,7 @@ export const gameSchema = z.object({
     .trim()
     .min(1, 'får inte vara tomt'),
   speltid_timmar: z
-    .number({ error: 'är obligatoriskt och måste vara ett heltal' })
+    .number({ error: 'måste vara ett heltal' })
     .int('måste vara ett heltal')
     .min(0, 'får inte vara negativt'),
   betyg: z
@@ -22,7 +22,7 @@ export const gameSchema = z.object({
     .int('måste vara ett heltal')
     .min(1, 'måste vara mellan 1 och 10')
     .max(10, 'måste vara mellan 1 och 10'),
-  fardigspelat: z.boolean({ error: 'måste vara true eller false' }),
+  fardigspelat: z.boolean({ error: 'är obiligatoriskt och måste vara true eller false' }),
   multiplayer: z.boolean({ error: 'är obligatoriskt och måste vara true eller false' }),
 });
 
