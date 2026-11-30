@@ -3,7 +3,7 @@ Detta är en laboration i _Webbutveckingsprogrammet_ på Mittuniveristetet.
 
 Repot innehåller kod för ett enkelt REST API som är byggt med NestJS.
 APIet är byggt för att hantera tv-spel med namn, konsol, speltimmar, betyg, multiplayer och om man spelat ut spelet.
-CRUD är implementerat
+CRUD är implementerat,
 
 ## Redovsning
 [Webbtjänst](https://spel-api.onrender.com/api/games)
@@ -25,7 +25,7 @@ Tabellen nedan beskriver olika sätt att nå APIet.
 | GET   | /games/:ID        |  Hämtar spel med specifikt angivet ID  |
 | POST      | /games       |  Lagarar nytt spel. Kräver att spel-objekt skickas med i body, se struktur längre ned.  |
 | PUT   | /games/:ID        | Ändrar alla fält i ett spel med specifikt angivet ID. Kräver att spel-objekt skickas med i body, se struktur längre ned. |
-| PUT   | /games/:ID        | Ändrar valfritt antal fält (minst ett) i ett spel med specifikt angivet ID. Kräver att spel-objekt skickas med i body, se struktur längre ned. |
+| PATCH   | /games/:ID        | Ändrar valfritt antal fält (minst ett) i ett spel med specifikt angivet ID. Kräver att spel-objekt skickas med i body, se struktur längre ned. |
 | DELETE      | /games/:ID       | Raderar ett spel med specifikt angivet ID  |
 
 Ett spel-objekt returneras som JSON med nedan struktur:
