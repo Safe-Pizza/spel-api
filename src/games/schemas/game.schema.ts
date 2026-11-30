@@ -26,7 +26,7 @@ export class Game {
   betyg: number;
 
   @Prop({ required: true })
-  färdigspelat: boolean;
+  fardigspelat: boolean;
 
   @Prop({ required: true })
   multiplayer: boolean;

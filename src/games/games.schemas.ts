@@ -22,7 +22,7 @@ export const gameSchema = z.object({
     .int('måste vara ett heltal')
     .min(1, 'måste vara mellan 1 och 10')
     .max(10, 'måste vara mellan 1 och 10'),
-  färdigspelat: z.boolean({ error: 'är obligatoriskt och måste vara true eller false' }),
+  fardigspelat: z.boolean({ error: 'är obligatoriskt och måste vara true eller false' }),
   multiplayer: z.boolean({ error: 'är obligatoriskt och måste vara true eller false' }),
 });
 
