@@ -6,7 +6,7 @@ import { GameDto } from './games.schemas.js';
 
 @Injectable()
 export class GamesService {
-  constructor(@InjectModel(Game.name) private readonly gameModel: Model<Game>) {}
+  constructor(@InjectModel(Game.name) private readonly gameModel: Model<Game>) { }
 
   findAll(): Promise<GameDocument[]> {
     return this.gameModel.find();

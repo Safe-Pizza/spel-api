@@ -13,6 +13,7 @@ import { config } from 'process';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         uri: config.getOrThrow<string>('MONGODB_URI'),
+        dbName: config.getOrThrow<string>('MONGODB_NAME'),
       }),
     }),
     GamesModule
