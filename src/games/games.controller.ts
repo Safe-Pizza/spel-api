@@ -14,13 +14,18 @@ export class GamesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', gameId) id: string) {
     return this.gamesService.findOne(id);
   }
 
   @Post()
   create(@Body({ schema: gameSchema }) dto: GameDto) {
     return this.gamesService.create(dto);
+  }
+
+  @Put(':id')
+  update(@Param('id', gameId) id: string, @Body({ schema: gameSchema }) dto: GameDto) {
+    return this.gamesService.update(id, dto);
   }
 
   @Delete(':id')
