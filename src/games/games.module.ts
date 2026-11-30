@@ -5,7 +5,7 @@ import { Game, GameSchema } from './schemas/game.schema.js';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [MongooseModule.forFeature([{ name: Game.name, schema: GameSchema }])],
+  imports: [MongooseModule.forFeature([{ name: Game.name, schema: GameSchema }])], //import av mongooseschemat i modulen
   controllers: [GamesController],
   providers: [GamesService],
 })
