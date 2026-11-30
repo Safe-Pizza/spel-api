@@ -22,7 +22,7 @@ export class Game {
   @Prop({ required: true, min: 0 })
   speltid_timmar: number;
 
-  @Prop({ required: true, min: 1, max: 10 })
+  @Prop({ min: 1, max: 10 })
   betyg: number;
 
   @Prop({ required: true })

@@ -1,26 +1,43 @@
-import { Injectable } from '@nestjs/common';
-import { CreateGameDto } from './dto/create-game.dto.js';
-import { UpdateGameDto } from './dto/update-game.dto.js';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Game, GameDocument } from './schemas/game.schema.js';
+import { Model } from 'mongoose';
+import { GameDto } from './games.schemas.js';
 
 @Injectable()
 export class GamesService {
-  create(createGameDto: CreateGameDto) {
-    return 'This action adds a new game';
+  constructor(@InjectModel(Game.name) private readonly gameModel: Model<Game>) {}
+
+  findAll(): Promise<GameDocument[]> {
+    return this.gameModel.find();
   }
 
-  findAll() {
-    return `This action returns all games`;
+  async findOne(id: string): Promise<GameDocument> {
+    return (await this.gameModel.findById(id)) ?? notFound(id);
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} game`;
+  create(dto: GameDto): Promise<GameDocument> {
+    return this.gameModel.create(dto);
   }
 
-  update(id: number, updateGameDto: UpdateGameDto) {
-    return `This action updates a #${id} game`;
+  async update(id: string, dto: GameDto): Promise<GameDocument> {
+
+    const game = await this.gameModel.findOneAndUpdate(
+      { _id: id },
+      { $set: dto },
+      { returnDocument: 'after', runValidators: true },
+    );
+    return game ?? notFound(id);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} game`;
+  async remove(id: string): Promise<void> {
+    const { deletedCount } = await this.gameModel.deleteOne({ _id: id });
+    if (deletedCount === 0) {
+      notFound(id);
+    }
   }
+}
+
+function notFound(id: string): never {
+  throw new NotFoundException(`Spel med id ${id} hittades inte`);
 }
